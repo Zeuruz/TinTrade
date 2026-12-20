@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MicroDeck v1.0 — Maqueta Demo</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --glass: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text: #f3f6fb;
+      --muted: #9aa6bd;
+      --ok: #22c55e;
+      --warn: #eab308;
+      --bad: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+    .app { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+    }
+    header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: rgba(56,189,248,0.18); color: var(--accent); font-weight: 600; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; }
+    .tab {
+      border: 0; background: transparent; color: var(--muted); padding: 9px; border-radius: 14px;
+      font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: rgba(255,255,255,0.14); color: var(--text); }
+    .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      border: 1px solid var(--glass-border); background: var(--glass); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { border-color: var(--accent); background: rgba(56,189,248,0.2); }
+    .card { padding: 18px; display: flex; flex-direction: column; gap: 12px; touch-action: pan-y; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 10px; }
+    .kpi strong { display: block; font-size: 17px; margin-top: 2px; }
+    .delta-up { color: var(--ok); }
+    .delta-down { color: var(--bad); }
+    .delta-flat { color: var(--warn); }
+    .news-box {
+      padding: 10px 12px; border-radius: 14px; font-size: 12px;
+      border-left: 3px solid var(--warn); background: rgba(234,179,8,0.1);
+    }
+    .news-box.high { border-left-color: var(--bad); background: rgba(239,68,68,0.14); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; }
+    .btn {
+      border: 1px solid var(--glass-border); background: var(--glass); color: var(--text);
+      padding: 12px 10px; border-radius: 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn.pass { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .btn.hold { border-color: rgba(234,179,8,0.45); color: #fde047; }
+    .btn.go { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.2); color: #bbf7d0; }
+    .sim-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .item { padding: 12px 14px; font-size: 13px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-border);
+      background: rgba(0,0,0,0.3); color: var(--text); font-size: 14px;
+    }
+    .form-grid { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div>
+        <div style="font-weight:700;font-size:15px;">MicroDeck Demo</div>
+        <div class="muted" id="clockLabel">Reloj demo: 0h transcurridas · Saldo $100.00</div>
+      </div>
+      <span class="badge">v1.0</span>
+    </header>
+
+    <div class="glass tabs">
+      <button class="tab active" data-tab="deck">Mazo</button>
+      <button class="tab" data-tab="active">Galería</button>
+      <button class="tab" data-tab="assets">Valores</button>
+    </div>
+
+    <div class="filters" id="classFilters"></div>
+
+    <section id="view-deck">
+      <div class="sim-bar" style="margin-bottom:10px;">
+        <button class="btn" id="btnPlus2h" style="flex:1;">Simular +2 h</button>
+        <button class="btn" id="btnResetDeck" style="flex:1;">Reiniciar mazo</button>
+      </div>
+      <div id="deckContainer"></div>
+    </section>
+
+    <section id="view-active" class="hidden">
+      <div class="list" id="activeList"></div>
+      <div class="muted" style="margin-top:12px;margin-bottom:6px;">Descartadas / Pass</div>
+      <div class="list" id="passList"></div>
+    </section>
+
+    <section id="view-assets" class="hidden">
+      <form class="glass form-grid" id="addAssetForm">
+        <div style="font-weight:700;">Añadir valor (sin romper el motor)</div>
+        <input id="symbolInput" placeholder="Símbolo (ej. XAGUSD o NVDA)" required />
+        <select id="classInput">
+          <option value="metals">Metales</option>
+          <option value="equities">Acciones / ETFs</option>
+        </select>
+        <input id="limitInput" type="number" min="1" max="50" value="15" placeholder="Límite diario del mazo" required />
+        <button class="btn go" type="submit">Agregar al catálogo</button>
+      </form>
+      <div class="list" id="assetsList" style="margin-top:10px;"></div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      schemaVersion: "1.0",
+      balanceUsd: 100.0,
+      simHours: 0,
+      activeTab: "deck",
+      filterClass: "all",
+      assets: [
+        { symbol: "XAUUSD", name: "Oro", assetClass: "metals", dailyLimit: 20, usedToday: 0, enabled: true }
+      ],
+      signals: [
+        {
+          id: "s1", symbol: "XAUUSD", assetClass: "metals", probPct: 88,
+          horizonH: 17, suggestedUsd: 2.0, targetUsd: 0.45, initialTarget: 0.45,
+          delta: "flat", tfSummary: "1D alcista · 4H soporte · 15m pullback (demo)",
+          newsImpact: "medium", newsText: "Dato macro moderado en agenda; vigilar spread.",
+          status: "pending"
+        },
+        {
+          id: "s2", symbol: "XAUUSD", assetClass: "metals", probPct: 61,
+          horizonH: 5, suggestedUsd: 1.5, targetUsd: 0.35, initialTarget: 0.35,
+          delta: "flat", tfSummary: "Rango intradía · ATR contenido (demo)",
+          newsImpact: "high", newsText: "Interrupción demo: titular de tasas puede ampliar rango.",
+          status: "pending"
+        }
+      ],
+      orders: [],
+      passed: []
+    };
+
+    const classLabels = { all: "Todos", metals: "Metales", equities: "Acciones" };
+
+    function renderFilters() {
+      const wrap = document.getElementById("classFilters");
+      wrap.innerHTML = "";
+      Object.keys(classLabels).forEach(k => {
+        const b = document.createElement("button");
+        b.className = "chip" + (state.filterClass === k ? " active" : "");
+        b.textContent = classLabels[k];
+        b.onclick = () => { state.filterClass = k; render(); };
+        wrap.appendChild(b);
+      });
+    }
+
+    function getPendingSignals() {
+      return state.signals.filter(s => s.status === "pending" &&
+        (state.filterClass === "all" || s.assetClass === state.filterClass));
+    }
+
+    function renderDeck() {
+      const container = document.getElementById("deckContainer");
+      const pending = getPendingSignals();
+      if (!pending.length) {
+        container.innerHTML = `<div class="glass card"><div style="font-weight:700;">Mazo al día</div><div class="muted">No hay tarjetas pendientes en este filtro. Usa "Reiniciar mazo" o añade otro valor.</div></div>`;
+        return;
+      }
+      const s = pending[0];
+      const deltaClass = s.delta === "up" ? "delta-up" : s.delta === "down" ? "delta-down" : "delta-flat";
+      const deltaLabel = s.delta === "up" ? "Mejoró vs inicial" : s.delta === "down" ? "Bajó vs inicial" : "Estable";
+
+      container.innerHTML = `
+        <div class="glass card" id="swipeCard">
+          <div class="row">
+            <div>
+              <div style="font-size:18px;font-weight:800;">${s.symbol}</div>
+              <div class="muted">${s.tfSummary}</div>
+            </div>
+            <span class="badge">${s.probPct}% est.</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="muted">Compra sugerida</span><strong>$${s.suggestedUsd.toFixed(2)} USD</strong></div>
+            <div class="kpi"><span class="muted">Meta (demo)</span><strong class="${deltaClass}">+$${s.targetUsd.toFixed(2)} USD</strong></div>
+            <div class="kpi"><span class="muted">Horizonte</span><strong>${s.horizonH} h</strong></div>
+            <div class="kpi"><span class="muted">Estado recálculo</span><strong class="${deltaClass}">${deltaLabel}</strong></div>
+          </div>
+          <div class="news-box ${s.newsImpact === "high" ? "high" : ""}">${s.newsText}</div>
+          <div class="actions">
+            <button class="btn pass" onclick="decide('${s.id}','pass')">Pass</button>
+            <button class="btn hold" onclick="decide('${s.id}','hold')">Hold</button>
+            <button class="btn go" onclick="decide('${s.id}','confirm')">Confirmar</button>
+          </div>
+        </div>
+      `;
+      attachSwipe(s.id);
+    }
+
+    function attachSwipe(id) {
+      const card = document.getElementById("swipeCard");
+      if (!card) return;
+      let startX = 0, currentX = 0, dragging = false;
+      card.addEventListener("pointerdown", e => { startX = e.clientX; dragging = true; });
+      window.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.04}deg)`;
+      }, { once: false });
+      window.addEventListener("pointerup", () => {
+        if (!dragging) return;
+        dragging = false;
+        if (currentX > 90) decide(id, "confirm");
+        else if (currentX < -90) decide(id, "pass");
+        else card.style.transform = "";
+        currentX = 0;
+      });
+    }
+
+    window.decide = function(id, action) {
+      const s = state.signals.find(x => x.id === id);
+      if (!s) return;
+      if (action === "pass") {
+        s.status = "pass";
+        state.passed.unshift({ ...s, at: `+${state.simHours}h` });
+      } else if (action === "hold") {
+        s.horizonH = Math.max(1, s.horizonH + 1);
+        state.signals.push(state.signals.shift());
+      } else if (action === "confirm") {
+        if (state.balanceUsd < s.suggestedUsd) return alert("Saldo demo insuficiente.");
+        s.status = "confirmed";
+        state.balanceUsd -= s.suggestedUsd;
+        state.orders.unshift({
+          id: "o_" + Date.now(), symbol: s.symbol, amount: s.suggestedUsd,
+          target: s.targetUsd, remainingH: s.horizonH, status: "open"
+        });
+      }
+      render();
+    };
+
+    document.getElementById("btnPlus2h").onclick = () => {
+      state.simHours += 2;
+      state.signals.forEach((s, idx) => {
+        if (s.status !== "pending") return;
+        s.horizonH = Math.max(1, s.horizonH - 2);
+        const factor = idx % 2 === 0 ? -0.15 : 0.10;
+        s.targetUsd = Math.max(0.05, +(s.targetUsd + factor).toFixed(2));
+        s.delta = s.targetUsd > s.initialTarget ? "up" : s.targetUsd < s.initialTarget ? "down" : "flat";
+        s.probPct = Math.min(95, Math.max(15, s.probPct + (factor > 0 ? 4 : -9)));
+      });
+      state.orders.forEach(o => {
+        if (o.status !== "open") return;
+        o.remainingH -= 2;
+        if (o.remainingH <= 0) {
+          o.remainingH = 0;
+          o.status = "closed_auto";
+          state.balanceUsd += o.amount + o.target;
+        }
+      });
+      render();
+    };
+
+    document.getElementById("btnResetDeck").onclick = () => {
+      state.signals.forEach(s => { s.status = "pending"; s.targetUsd = s.initialTarget; s.delta = "flat"; });
+      render();
+    };
+
+    document.getElementById("addAssetForm").onsubmit = e => {
+      e.preventDefault();
+      const symbol = document.getElementById("symbolInput").value.trim().toUpperCase();
+      const assetClass = document.getElementById("classInput").value;
+      const dailyLimit = +document.getElementById("limitInput").value || 15;
+      if (!symbol) return;
+      state.assets.push({ symbol, name: symbol, assetClass, dailyLimit, usedToday: 0, enabled: true });
+      state.signals.push({
+        id: "s_" + Date.now(), symbol, assetClass, probPct: 74,
+        horizonH: 12, suggestedUsd: 2.0, targetUsd: 0.40, initialTarget: 0.40,
+        delta: "flat", tfSummary: "Nuevo valor añadido · estructura demo",
+        newsImpact: "medium", newsText: "Sin alerta crítica inicial (demo).", status: "pending"
+      });
+      e.target.reset();
+      state.activeTab = "deck";
+      render();
+    };
+
+    function renderLists() {
+      document.getElementById("activeList").innerHTML = state.orders.length
+        ? state.orders.map(o => `<div class="glass item"><strong>${o.symbol}</strong> · $${o.amount.toFixed(2)} · Meta +$${o.target.toFixed(2)} · ${o.status === "open" ? `Cierre auto en ${o.remainingH}h` : "Cerrada auto (demo)"}</div>`).join("")
+        : `<div class="glass item muted">Sin operaciones confirmadas todavía.</div>`;
+      document.getElementById("passList").innerHTML = state.passed.length
+        ? state.passed.map(p => `<div class="glass item">${p.symbol} · Descartada en ${p.at}</div>`).join("")
+        : `<div class="glass item muted">Sin tarjetas descartadas.</div>`;
+      document.getElementById("assetsList").innerHTML = state.assets.map(a =>
+        `<div class="glass item"><strong>${a.symbol}</strong> · ${classLabels[a.assetClass]} · Límite ${a.dailyLimit}/día</div>`
+      ).join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => { state.activeTab = btn.dataset.tab; render(); };
+    });
+
+    function render() {
+      document.getElementById("clockLabel").textContent =
+        `Reloj demo: +${state.simHours}h · Saldo $${state.balanceUsd.toFixed(2)}`;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === state.activeTab));
+      ["deck", "active", "assets"].forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", state.activeTab !== v));
+      renderFilters();
+      renderDeck();
+      renderLists();
+    }
+
+    render();
+  </script>
+</body>
+</html>

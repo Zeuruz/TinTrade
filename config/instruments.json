@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "defaults": {
+    "dailyDeckLimit": 20,
+    "minAmountUsd": 1.0,
+    "cooldownHoursAfterHighNews": 2
+  },
+  "instruments": [
+    {
+      "symbol": "XAUUSD",
+      "name": "Oro",
+      "assetClass": "metals",
+      "dailyLimit": 20,
+      "enabled": true
+    }
+  ]
+}
