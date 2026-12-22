@@ -1,7 +1,7 @@
 {
   "version": "2.8",
-  "generated_at": "2026-12-22T05:10:00+00:00",
-  "fx_usd_mxn": 20.0,
+  "generated_at": "2026-12-22T05:15:40.024930+00:00",
+  "fx_usd_mxn": 19.96,
   "capital_total_mxn": 20000,
   "weekly_budget_reference_mxn": 1000,
   "excluded_positions": [
@@ -10,5 +10,198 @@
       "note": "Posición existente en GBM — no tocar ni promediar automáticamente"
     }
   ],
-  "signals": []
+  "signals": [
+    {
+      "ticker": "WALMEX.MX",
+      "name": "Walmart de México",
+      "market": "BMV",
+      "is_radar": true,
+      "price": 48.79,
+      "currency": "MXN",
+      "price_mxn_est": 48.79,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 48.79,
+      "resistance_20d": 54.02,
+      "day_change_pct": -0.89,
+      "score": 80,
+      "status": "COMPRAR TRAMO 1",
+      "note": "Cerca de soporte de 20 días (48.79 MXN).",
+      "qty_note": "20 título(s) ≈ $976 MXN (margen semanal $1,000 MXN)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:40.024901+00:00",
+      "rank": 1
+    },
+    {
+      "ticker": "JNJ",
+      "name": "Johnson & Johnson",
+      "market": "US",
+      "is_radar": true,
+      "price": 254.43,
+      "currency": "USD",
+      "price_mxn_est": 5077.91,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 252.92,
+      "resistance_20d": 276.46,
+      "day_change_pct": 0.13,
+      "score": 72,
+      "status": "COMPRAR TRAMO 1",
+      "note": "Cerca de soporte de 20 días (252.92 USD).",
+      "qty_note": "1 título ≈ $5,078 MXN (requiere +$4,078 MXN sobre el margen semanal)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:39.754939+00:00",
+      "rank": 2
+    },
+    {
+      "ticker": "AC.MX",
+      "name": "Arca Continental",
+      "market": "BMV",
+      "is_radar": false,
+      "price": 245.52,
+      "currency": "MXN",
+      "price_mxn_est": 245.52,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 241.12,
+      "resistance_20d": 250.73,
+      "day_change_pct": 0.09,
+      "score": 38,
+      "status": "NO TOCAR",
+      "note": "Sobreextendida cerca de máximos de 20 días (250.73 MXN).",
+      "qty_note": "4 título(s) ≈ $982 MXN (margen semanal $1,000 MXN)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:38.664680+00:00",
+      "rank": 3
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "market": "US",
+      "is_radar": false,
+      "price": 458.76,
+      "currency": "USD",
+      "price_mxn_est": 9155.93,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 422.28,
+      "resistance_20d": 496.13,
+      "day_change_pct": 1.46,
+      "score": 36,
+      "status": "NO TOCAR",
+      "note": "Sobreextendida cerca de máximos de 20 días (496.13 USD).",
+      "qty_note": "1 título ≈ $9,156 MXN (requiere +$8,156 MXN sobre el margen semanal)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:39.151616+00:00",
+      "rank": 4
+    },
+    {
+      "ticker": "CVX",
+      "name": "Chevron",
+      "market": "US",
+      "is_radar": false,
+      "price": 204.29,
+      "currency": "USD",
+      "price_mxn_est": 4077.22,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 191.42,
+      "resistance_20d": 215.67,
+      "day_change_pct": 1.85,
+      "score": 35,
+      "status": "NO TOCAR",
+      "note": "Sobreextendida cerca de máximos de 20 días (215.67 USD).",
+      "qty_note": "1 título ≈ $4,077 MXN (requiere +$3,077 MXN sobre el margen semanal)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:38.816479+00:00",
+      "rank": 5
+    },
+    {
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "market": "US",
+      "is_radar": false,
+      "price": 672.5,
+      "currency": "USD",
+      "price_mxn_est": 13421.75,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 633.02,
+      "resistance_20d": 679.48,
+      "day_change_pct": 0.27,
+      "score": 11,
+      "status": "NO TOCAR",
+      "note": "Sobreextendida cerca de máximos de 20 días (679.48 USD).",
+      "qty_note": "1 título ≈ $13,422 MXN (requiere +$12,422 MXN sobre el margen semanal)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:38.934603+00:00",
+      "rank": 6
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "market": "US",
+      "is_radar": false,
+      "price": 504.94,
+      "currency": "USD",
+      "price_mxn_est": 10077.59,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 406.03,
+      "resistance_20d": 512.84,
+      "day_change_pct": -1.54,
+      "score": 10,
+      "status": "NO TOCAR",
+      "note": "Sobreextendida cerca de máximos de 20 días (512.84 USD).",
+      "qty_note": "1 título ≈ $10,078 MXN (requiere +$9,078 MXN sobre el margen semanal)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:39.032458+00:00",
+      "rank": 7
+    },
+    {
+      "ticker": "BOTZ",
+      "name": "Global X Robotics & AI ETF",
+      "market": "US",
+      "is_radar": false,
+      "price": 31.62,
+      "currency": "USD",
+      "price_mxn_est": 631.07,
+      "fx_usd_mxn": 19.96,
+      "support_20d": 29.17,
+      "resistance_20d": 31.62,
+      "day_change_pct": 1.8,
+      "score": 10,
+      "status": "NO TOCAR",
+      "note": "Sobreextendida cerca de máximos de 20 días (31.62 USD).",
+      "qty_note": "1 título(s) ≈ $631 MXN (margen semanal $1,000 MXN)",
+      "tranches": {
+        "tramo_1_pct": 0.25,
+        "tramo_2_pct": 0.35,
+        "tramo_3_pct": 0.4
+      },
+      "updated_at": "2026-12-22T05:15:39.265590+00:00",
+      "rank": 8
+    }
+  ]
 }
