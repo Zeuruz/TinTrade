@@ -1,17 +1,100 @@
 {
-  "schemaVersion": "1.1",
-  "defaults": {
-    "dailyDeckLimit": 20,
-    "minAmountUsd": 1.0,
-    "cooldownHoursAfterHighNews": 2
-  },
-  "instruments": [
+  "version": "2.8",
+  "portfolio_currency": "MXN",
+  "capital_total_mxn": 20000,
+  "weekly_budget_reference_mxn": 1000,
+  "excluded_positions": [
     {
-      "symbol": "XAUUSD",
-      "name": "Oro",
-      "assetClass": "metals",
-      "dailyLimit": 20,
-      "enabled": true
+      "ticker": "NVDA",
+      "note": "Posición existente en GBM — no tocar ni promediar automáticamente"
+    }
+  ],
+  "scaling_tranches": {
+    "tramo_1_pct": 0.25,
+    "tramo_2_pct": 0.35,
+    "tramo_3_pct": 0.4
+  },
+  "radar": {
+    "enabled": true,
+    "max_new_per_week": 3,
+    "min_liquidity_filter": "SP500_OR_BMV_IPC",
+    "require_support_confirmation": true,
+    "block_on_earnings_week": true
+  },
+  "core_watchlist": [
+    {
+      "ticker": "AC.MX",
+      "name": "Arca Continental",
+      "sector": "Consumo defensivo (BMV)",
+      "market": "BMV"
+    },
+    {
+      "ticker": "CVX",
+      "name": "Chevron",
+      "sector": "Energía / Dividendos",
+      "market": "US"
+    },
+    {
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "sector": "Mercado amplio",
+      "market": "US"
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "sector": "Semiconductores",
+      "market": "US"
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "sector": "Tecnología",
+      "market": "US"
+    },
+    {
+      "ticker": "BOTZ",
+      "name": "Global X Robotics & AI ETF",
+      "sector": "Robótica / IA",
+      "market": "US"
+    }
+  ],
+  "radar_pool": [
+    {
+      "ticker": "AAPL",
+      "name": "Apple",
+      "sector": "Tecnología",
+      "market": "US"
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet",
+      "sector": "Tecnología",
+      "market": "US"
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon",
+      "sector": "Consumo / Cloud",
+      "market": "US"
+    },
+    {
+      "ticker": "JNJ",
+      "name": "Johnson & Johnson",
+      "sector": "Salud defensiva",
+      "market": "US"
+    },
+    {
+      "ticker": "PG",
+      "name": "Procter & Gamble",
+      "sector": "Consumo defensivo",
+      "market": "US"
+    },
+    {
+      "ticker": "WALMEX.MX",
+      "name": "Walmart de México",
+      "sector": "Consumo defensivo (BMV)",
+      "market": "BMV"
     }
   ]
 }

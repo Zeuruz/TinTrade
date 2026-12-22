@@ -1,0 +1,14 @@
+{
+  "version": "2.8",
+  "generated_at": "2026-12-22T05:10:00+00:00",
+  "fx_usd_mxn": 20.0,
+  "capital_total_mxn": 20000,
+  "weekly_budget_reference_mxn": 1000,
+  "excluded_positions": [
+    {
+      "ticker": "NVDA",
+      "note": "Posición existente en GBM — no tocar ni promediar automáticamente"
+    }
+  ],
+  "signals": []
+}

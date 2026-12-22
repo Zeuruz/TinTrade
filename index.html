@@ -2,792 +2,170 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TinTrade · v1.1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TinTrade" />
+  <title>TinTrade v2.8</title>
   <style>
     :root {
-      --bg: #050507;
-      --surface: #0f1115;
-      --gold: #f5c451;
-      --gold-soft: rgba(245, 196, 81, 0.16);
-      --green: #10b981;
-      --red: #f43f5e;
-      --amber: #f59e0b;
+      --bg: #070d1b;
+      --glass: rgba(30, 41, 59, 0.55);
+      --glass-border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
-      --muted: rgba(248, 250, 252, 0.58);
-      --line: rgba(255, 255, 255, 0.10);
+      --muted: #94a3b8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --blue: #38bdf8;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    html, body {
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; }
+    body {
       margin: 0;
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      background: var(--bg);
+      background: radial-gradient(circle at 15% 0%, #1e3a8a 0%, #0b1120 45%, var(--bg) 100%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      padding: 16px 14px 36px;
+      min-height: 100vh;
     }
-
-    .app {
-      position: relative;
-      height: 100dvh;
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      padding: env(safe-area-inset-top, 10px) 12px env(safe-area-inset-bottom, 12px);
-      gap: 10px;
+    .container { max-width: 680px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    h1 { font-size: 1.35rem; margin: 0; letter-spacing: -0.02em; }
+    .sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .badge {
+      font-size: 0.72rem; padding: 5px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue); white-space: nowrap;
     }
-
-    /* Barra superior ultra mínima */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 6px 2px;
-      z-index: 5;
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px; padding: 11px 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.3px;
+    .stat .label { font-size: 0.69rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat .val { font-size: 0.98rem; font-weight: 700; margin-top: 3px; }
+    .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .chip {
+      border: 1px solid var(--glass-border); background: var(--glass); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px var(--gold);
+    .chip.active { background: rgba(56, 189, 248, 0.25); border-color: var(--blue); color: #e0f2fe; font-weight: 600; }
+    .card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-radius: 18px; padding: 14px; margin-bottom: 10px;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
-    .ver {
-      font-size: 10px;
-      color: var(--gold);
-      background: var(--gold-soft);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .balance-pill {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--line);
-      padding: 6px 12px;
-      border-radius: 999px;
-      backdrop-filter: blur(12px);
-    }
-
-    /* Área principal de la tarjeta tipo Tinder */
-    .stage {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-    }
-
-    .card-visual {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 28px;
-      overflow: hidden;
-      background:
-        radial-gradient(120% 80% at 80% 0%, rgba(245, 196, 81, 0.22) 0%, rgba(15, 17, 21, 0) 55%),
-        radial-gradient(90% 70% at 10% 100%, rgba(16, 185, 129, 0.14) 0%, rgba(5, 5, 7, 0) 60%),
-        linear-gradient(180deg, #151821 0%, #090a0e 100%);
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px;
-      touch-action: none;
-      will-change: transform;
-      transition: transform 0.22s ease, opacity 0.22s ease;
-    }
-
-    .card-visual.risk-high {
-      background:
-        radial-gradient(120% 80% at 80% 0%, rgba(244, 63, 94, 0.28) 0%, rgba(15, 17, 21, 0) 55%),
-        linear-gradient(180deg, #1a1115 0%, #090a0e 100%);
-    }
-
-    /* Sellos de Swipe */
-    .stamp {
-      position: absolute;
-      top: 28px;
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 10;
-      border: 3px solid;
-      transform: rotate(-14deg);
-    }
-    .stamp.pass {
-      right: 22px;
-      color: var(--red);
-      border-color: var(--red);
-      transform: rotate(14deg);
-    }
-    .stamp.buy {
-      left: 22px;
-      color: var(--green);
-      border-color: var(--green);
-    }
-
-    /* Cabecera dentro de la imagen */
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      z-index: 2;
-    }
-    .ticker {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      line-height: 1;
-    }
-    .ticker-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-    .live-chip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--green);
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-    .pulse {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      animation: pulse 1.4s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.7); }
-    }
-
-    /* Zona central: Gráfica SVG viva + Precio grande */
-    .chart-zone {
-      position: relative;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 140px;
-      margin: 6px 0;
-    }
-    .price-big {
-      font-size: 40px;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      color: var(--gold);
-      line-height: 1.05;
-    }
-    .price-delta {
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 4px;
-    }
-    .price-delta.up { color: var(--green); }
-    .price-delta.down { color: var(--red); }
-
-    svg.spark {
-      width: 100%;
-      height: 110px;
-      margin-top: 8px;
-      overflow: visible;
-    }
-
-    /* Bloque inferior integrado sobre la misma imagen */
-    .overlay-stats {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 2;
-    }
-    .prob-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-    .prob-big {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-    }
-    .prob-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255,255,255,0.12);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .prob-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--green) 100%);
-      transition: width 0.35s ease;
-    }
-    .prob-fill.low {
-      background: linear-gradient(90deg, var(--amber) 0%, var(--red) 100%);
-    }
-
-    .metrics-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 18px;
-      background: rgba(0, 0, 0, 0.38);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.10);
-    }
-    .m-item span {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .m-item strong {
-      display: block;
-      font-size: 16px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-    .news-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      padding: 9px 12px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.09);
-      color: rgba(255,255,255,0.88);
-    }
-    .news-pill.high {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(244, 63, 94, 0.4);
-      color: #fecdd3;
-    }
-
-    /* Botones flotantes circulares tipo Tinder */
-    .dock {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      padding: 4px 0 2px;
-    }
-    .circle-btn {
-      border: 0;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(14px);
-      transition: transform 0.12s ease;
-    }
-    .circle-btn:active { transform: scale(0.9); }
-    .btn-pass {
-      width: 60px;
-      height: 60px;
-      background: rgba(244, 63, 94, 0.15);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: var(--red);
-      font-size: 24px;
-      font-weight: 800;
-    }
-    .btn-hold {
-      width: 48px;
-      height: 48px;
-      background: rgba(245, 196, 81, 0.14);
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      color: var(--gold);
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .btn-buy {
-      width: 60px;
-      height: 60px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      color: var(--green);
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    /* Navegación inferior minimalista */
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px;
-      backdrop-filter: blur(16px);
-    }
-    .nav button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .nav button.active {
-      background: rgba(255,255,255,0.12);
-      color: var(--text);
-    }
-
-    /* Vista Galería (sin aspecto de formulario) */
-    .drawer {
-      width: 100%;
-      height: 100%;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 4px 0;
-    }
-    .tile {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
-      border: 1px solid var(--line);
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .rank { font-weight: 800; color: var(--blue); margin-right: 5px; }
+    .ticker { font-size: 1.08rem; font-weight: 700; }
+    .name { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .pill { font-size: 0.69rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .buy { background: rgba(16,185,129,0.2); color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
+    .wait { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+    .avoid { background: rgba(239,68,68,0.2); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
+    .radar { margin-left: 5px; font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; background: rgba(168,85,247,0.25); color: #d8b4fe; }
+    .meta { margin-top: 9px; font-size: 0.84rem; line-height: 1.45; color: #e2e8f0; }
+    .note { margin-top: 6px; font-size: 0.79rem; color: var(--muted); }
     .empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      font-size: 14px;
+      background: var(--glass); border: 1px dashed var(--glass-border);
+      border-radius: 16px; padding: 20px; text-align: center; color: var(--muted); font-size: 0.86rem; line-height: 1.5;
     }
-    .pill-action {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.08);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        TinTrade
-        <span class="ver">v1.1</span>
+  <div class="container">
+    <header>
+      <div>
+        <h1>TinTrade v2.8</h1>
+        <div class="sub">NVDA excluida · Actualización automática en GitHub</div>
       </div>
-      <div class="balance-pill" id="balancePill">$100.00</div>
+      <span class="badge" id="statusBadge">Cargando...</span>
+    </header>
+
+    <div class="summary">
+      <div class="stat"><div class="label">Capital</div><div class="val">$20,000 MXN</div></div>
+      <div class="stat"><div class="label">Semanal</div><div class="val">$1,000 MXN</div></div>
+      <div class="stat"><div class="label">Tramos</div><div class="val">25 / 35 / 40</div></div>
     </div>
 
-    <div class="stage" id="view-deck"></div>
-
-    <div class="stage hidden" id="view-gallery">
-      <div class="drawer" id="galleryList"></div>
+    <div class="filters">
+      <button class="chip active" data-filter="ALL">Todas</button>
+      <button class="chip" data-filter="BUY">Comprar</button>
+      <button class="chip" data-filter="WAIT">Esperar / Vigilancia</button>
+      <button class="chip" data-filter="RADAR">Radar</button>
     </div>
 
-    <div class="stage hidden" id="view-time">
-      <div class="drawer" style="justify-content:center;align-items:center;gap:14px;">
-        <div style="text-align:center;">
-          <div style="font-size:13px;color:var(--muted);">Reloj de prueba (demo)</div>
-          <div style="font-size:38px;font-weight:900;color:var(--gold);" id="simClock">+0h</div>
-        </div>
-        <div style="display:flex;gap:10px;">
-          <button class="pill-action" style="padding:12px 18px;font-size:13px;" id="btnPlus2h">Avanzar +2 h</button>
-          <button class="pill-action" style="padding:12px 18px;font-size:13px;" id="btnReset">Reiniciar mazo</button>
-        </div>
-        <div style="font-size:12px;color:var(--muted);max-width:280px;text-align:center;">
-          Recalcula el horizonte y las metas en vivo sobre la misma tarjeta visual.
-        </div>
-      </div>
-    </div>
-
-    <div class="dock" id="swipeDock">
-      <button class="circle-btn btn-pass" onclick="triggerSwipe('pass')" aria-label="Descartar">✕</button>
-      <button class="circle-btn btn-hold" onclick="triggerSwipe('hold')" aria-label="Pausar">◷</button>
-      <button class="circle-btn btn-buy" onclick="triggerSwipe('buy')" aria-label="Confirmar">✓</button>
-    </div>
-
-    <nav class="nav">
-      <button class="active" data-tab="deck">Mazo</button>
-      <button data-tab="gallery">Galería</button>
-      <button data-tab="time">Simular</button>
-    </nav>
+    <div id="list"></div>
   </div>
 
   <script>
-    const state = {
-      tab: "deck",
-      balance: 100.00,
-      simHours: 0,
-      signals: [
-        {
-          id: "g1",
-          symbol: "XAUUSD",
-          name: "Oro · Spot Demo",
-          price: 2648.40,
-          changePct: 0.42,
-          prob: 88,
-          horizonH: 17,
-          buyUsd: 2.00,
-          targetUsd: 0.45,
-          initialTarget: 0.45,
-          newsHigh: false,
-          newsText: "Dato macro moderado · vigilar spread antes de entrar.",
-          series: [2638, 2641, 2639, 2643, 2642, 2646, 2645, 2648.4],
-          status: "pending"
-        },
-        {
-          id: "g2",
-          symbol: "XAUUSD",
-          name: "Oro · Ventana Corta",
-          price: 2648.40,
-          changePct: -0.28,
-          prob: 34,
-          horizonH: 5,
-          buyUsd: 1.50,
-          targetUsd: 0.25,
-          initialTarget: 0.25,
-          newsHigh: true,
-          newsText: "Alerta de noticia: volatilidad alta en tasas (demo).",
-          series: [2655, 2653, 2654, 2650, 2652, 2649, 2647, 2648.4],
-          status: "pending"
-        },
-        {
-          id: "g3",
-          symbol: "NVDA",
-          name: "NVIDIA · Fracción Demo",
-          price: 138.20,
-          changePct: 1.15,
-          prob: 76,
-          horizonH: 24,
-          buyUsd: 2.00,
-          targetUsd: 0.52,
-          initialTarget: 0.52,
-          newsHigh: false,
-          newsText: "Tendencia 4H alcista · sin interrupción reciente.",
-          series: [134.5, 135.2, 135.0, 136.1, 136.8, 137.0, 137.9, 138.2],
-          status: "pending"
-        }
-      ],
-      orders: [],
-      passed: []
-    };
-
-    function buildSparkSVG(series, isRisk) {
-      const w = 360, h = 100;
-      const min = Math.min(...series);
-      const max = Math.max(...series);
-      const range = max - min || 1;
-      const pts = series.map((v, i) => {
-        const x = (i / (series.length - 1)) * w;
-        const y = h - 10 - ((v - min) / range) * (h - 24);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(" ");
-      const stroke = isRisk ? "#f43f5e" : "#f5c451";
-      const fill = isRisk ? "rgba(244,63,94,0.16)" : "rgba(245,196,81,0.18)";
-      return `
-        <svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${fill}" />
-              <stop offset="100%" stop-color="rgba(0,0,0,0)" />
-            </linearGradient>
-          </defs>
-          <polygon points="0,${h} ${pts} ${w},${h}" fill="url(#gFill)" />
-          <polyline fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
-        </svg>
-      `;
-    }
-
-    function getCurrent() {
-      return state.signals.find(s => s.status === "pending");
-    }
-
-    function renderDeck() {
-      const stage = document.getElementById("view-deck");
-      const s = getCurrent();
-      if (!s) {
-        stage.innerHTML = `<div class="empty">Mazo completado.<br><br><button class="pill-action" onclick="resetDeck()">Recargar tarjetas</button></div>`;
-        return;
-      }
-      const deltaColor = s.targetUsd > s.initialTarget ? "#10b981" : s.targetUsd < s.initialTarget ? "#f43f5e" : "#f5c451";
-      stage.innerHTML = `
-        <div class="card-visual ${s.newsHigh ? 'risk-high' : ''}" id="activeCard">
-          <div class="stamp buy" id="stampBuy">ENTRAR</div>
-          <div class="stamp pass" id="stampPass">PASS</div>
-
-          <div class="hero-top">
-            <div>
-              <div class="ticker">${s.symbol}</div>
-              <div class="ticker-sub">${s.name}</div>
-            </div>
-            <div class="live-chip"><span class="pulse"></span>DEMO LIVE</div>
-          </div>
-
-          <div class="chart-zone">
-            <div class="price-big">$${s.price.toFixed(2)}</div>
-            <div class="price-delta ${s.changePct >= 0 ? 'up' : 'down'}">
-              ${s.changePct >= 0 ? '▲' : '▼'} ${Math.abs(s.changePct).toFixed(2)}% (24h)
-            </div>
-            ${buildSparkSVG(s.series, s.newsHigh)}
-          </div>
-
-          <div class="overlay-stats">
-            <div>
-              <div class="prob-row">
-                <span style="font-size:12px;color:var(--muted);font-weight:600;">Prob. estimada</span>
-                <span class="prob-big" style="color:${s.prob < 50 ? 'var(--red)' : 'var(--text)'}">${s.prob}%</span>
-              </div>
-              <div class="prob-bar">
-                <div class="prob-fill ${s.prob < 50 ? 'low' : ''}" style="width:${s.prob}%"></div>
-              </div>
-            </div>
-
-            <div class="metrics-strip">
-              <div class="m-item">
-                <span>Compra</span>
-                <strong>$${s.buyUsd.toFixed(2)}</strong>
-              </div>
-              <div class="m-item">
-                <span>Meta</span>
-                <strong style="color:${deltaColor}">+$${s.targetUsd.toFixed(2)}</strong>
-              </div>
-              <div class="m-item">
-                <span>Horizonte</span>
-                <strong>${s.horizonH} h</strong>
-              </div>
-            </div>
-
-            <div class="news-pill ${s.newsHigh ? 'high' : ''}">
-              <span>${s.newsHigh ? '⚠️' : '●'}</span>
-              <span>${s.newsText}</span>
-            </div>
-          </div>
-        </div>
-      `;
-      bindSwipe(s.id);
-    }
-
-    function bindSwipe(id) {
-      const card = document.getElementById("activeCard");
-      const sBuy = document.getElementById("stampBuy");
-      const sPass = document.getElementById("stampPass");
-      if (!card) return;
-
-      let startX = 0, dx = 0, dragging = false;
-      card.addEventListener("pointerdown", e => {
-        dragging = true;
-        startX = e.clientX;
-        card.style.transition = "none";
-        card.setPointerCapture(e.pointerId);
-      });
-      card.addEventListener("pointermove", e => {
-        if (!dragging) return;
-        dx = e.clientX - startX;
-        card.style.transform = `translateX(${dx}px) rotate(${dx * 0.045}deg)`;
-        const ratio = Math.min(1, Math.abs(dx) / 90);
-        if (dx > 0) {
-          sBuy.style.opacity = ratio;
-          sPass.style.opacity = 0;
-        } else {
-          sPass.style.opacity = ratio;
-          sBuy.style.opacity = 0;
-        }
-      });
-      card.addEventListener("pointerup", () => {
-        if (!dragging) return;
-        dragging = false;
-        card.style.transition = "transform 0.22s ease, opacity 0.22s ease";
-        if (dx > 95) completeAction(id, "buy", card);
-        else if (dx < -95) completeAction(id, "pass", card);
-        else {
-          card.style.transform = "";
-          sBuy.style.opacity = 0;
-          sPass.style.opacity = 0;
-        }
-        dx = 0;
-      });
-    }
-
-    window.triggerSwipe = function(action) {
-      const s = getCurrent();
-      const card = document.getElementById("activeCard");
-      if (!s || !card) return;
-      completeAction(s.id, action, card);
-    };
-
-    function completeAction(id, action, card) {
-      const s = state.signals.find(x => x.id === id);
-      if (!s) return;
-      if (action === "hold") {
-        card.style.transform = "translateY(-40px) scale(0.95)";
-        card.style.opacity = "0";
-        setTimeout(() => {
-          const idx = state.signals.indexOf(s);
-          state.signals.splice(idx, 1);
-          state.signals.push(s);
-          render();
-        }, 180);
-        return;
-      }
-      card.style.transform = `translateX(${action === "buy" ? 420 : -420}px) rotate(${action === "buy" ? 18 : -18}deg)`;
-      card.style.opacity = "0";
-      setTimeout(() => {
-        if (action === "buy") {
-          if (state.balance >= s.buyUsd) {
-            state.balance -= s.buyUsd;
-            s.status = "bought";
-            state.orders.unshift({ ...s, remainingH: s.horizonH, closed: false });
-          }
-        } else {
-          s.status = "passed";
-          state.passed.unshift({ ...s });
-        }
-        render();
-      }, 190);
-    }
-
-    function renderGallery() {
-      const el = document.getElementById("galleryList");
-      if (!state.orders.length && !state.passed.length) {
-        el.innerHTML = `<div class="empty">Aún no aceptas ni descartas tarjetas.</div>`;
-        return;
-      }
-      const activeHtml = state.orders.map(o => `
-        <div class="tile">
-          <div>
-            <div style="font-weight:800;font-size:15px;">${o.symbol}</div>
-            <div style="font-size:12px;color:var(--muted);">Compra $${o.buyUsd.toFixed(2)} · Meta +$${o.targetUsd.toFixed(2)}</div>
-          </div>
-          <div style="text-align:right;">
-            <div style="font-size:12px;font-weight:700;color:${o.closed ? 'var(--green)' : 'var(--gold)'}">
-              ${o.closed ? 'Cerrada auto' : o.remainingH + 'h restantes'}
-            </div>
-          </div>
-        </div>
-      `).join("");
-      const passHtml = state.passed.map(p => `
-        <div class="tile" style="opacity:0.55;">
-          <div>
-            <div style="font-weight:700;font-size:14px;">${p.symbol}</div>
-            <div style="font-size:11px;color:var(--muted);">Descartada (Pass)</div>
-          </div>
-          <span style="color:var(--red);font-weight:800;">✕</span>
-        </div>
-      `).join("");
-      el.innerHTML = activeHtml + passHtml;
-    }
-
-    document.getElementById("btnPlus2h").onclick = () => {
-      state.simHours += 2;
-      state.signals.forEach((s, i) => {
-        if (s.status !== "pending") return;
-        s.horizonH = Math.max(1, s.horizonH - 2);
-        const shift = i % 2 === 0 ? -0.10 : 0.08;
-        s.targetUsd = Math.max(0.05, +(s.targetUsd + shift).toFixed(2));
-        s.prob = Math.min(96, Math.max(18, s.prob + (shift > 0 ? 4 : -7)));
-        const last = s.series[s.series.length - 1];
-        const next = +(last * (1 + (shift > 0 ? 0.002 : -0.002))).toFixed(2);
-        s.series.shift();
-        s.series.push(next);
-        s.price = next;
-      });
-      state.orders.forEach(o => {
-        if (o.closed) return;
-        o.remainingH -= 2;
-        if (o.remainingH <= 0) {
-          o.remainingH = 0;
-          o.closed = true;
-          state.balance += o.buyUsd + o.targetUsd;
-        }
-      });
-      state.tab = "deck";
-      render();
-    };
-
-    window.resetDeck = function() {
-      state.signals.forEach(s => {
-        s.status = "pending";
-        s.targetUsd = s.initialTarget;
-      });
-      state.tab = "deck";
-      render();
-    };
-    document.getElementById("btnReset").onclick = window.resetDeck;
-
-    document.querySelectorAll(".nav button").forEach(btn => {
-      btn.onclick = () => { state.tab = btn.dataset.tab; render(); };
-    });
+    let allSignals = [];
+    let currentFilter = "ALL";
 
     function render() {
-      document.getElementById("balancePill").textContent = `$${state.balance.toFixed(2)}`;
-      document.getElementById("simClock").textContent = `+${state.simHours}h`;
-      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
-      document.getElementById("view-deck").classList.toggle("hidden", state.tab !== "deck");
-      document.getElementById("swipeDock").classList.toggle("hidden", state.tab !== "deck");
-      document.getElementById("view-gallery").classList.toggle("hidden", state.tab !== "gallery");
-      document.getElementById("view-time").classList.toggle("hidden", state.tab !== "time");
-      renderDeck();
-      renderGallery();
+      const list = document.getElementById("list");
+      const filtered = allSignals.filter(s => {
+        if (currentFilter === "BUY") return (s.status || "").includes("COMPRAR");
+        if (currentFilter === "WAIT") return s.status === "ESPERAR" || s.status === "EN VIGILANCIA";
+        if (currentFilter === "RADAR") return !!s.is_radar;
+        return true;
+      });
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">No hay señales en este filtro por ahora.</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(s => {
+        let cls = "wait";
+        if ((s.status || "").includes("COMPRAR")) cls = "buy";
+        else if (s.status === "NO TOCAR" || s.status === "STALE") cls = "avoid";
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <span class="rank">#${s.rank || "-"}</span>
+                <span class="ticker">${s.ticker}</span>
+                ${s.is_radar ? '<span class="radar">RADAR</span>' : ''}
+                <div class="name">${s.name} · ${s.market}</div>
+              </div>
+              <span class="pill ${cls}">${s.status} · ${s.score}%</span>
+            </div>
+            <div class="meta">
+              Precio: <b>${s.price ?? "-"} ${s.currency ?? ""}</b> (≈ $${(s.price_mxn_est ?? 0).toLocaleString("es-MX")} MXN) ·
+              Soporte 20d: <b>${s.support_20d ?? "-"}</b>
+              <br/>${s.qty_note || ""}
+            </div>
+            <div class="note">${s.note || ""}</div>
+          </div>`;
+      }).join("");
     }
 
-    // Pulso visual suave en vivo (solo demo)
-    setInterval(() => {
-      const s = getCurrent();
-      if (!s || state.tab !== "deck") return;
-      const jitter = (Math.random() - 0.49) * 0.6;
-      s.price = +(s.price + jitter).toFixed(2);
-      s.series[s.series.length - 1] = s.price;
-      const pEl = document.querySelector(".price-big");
-      if (pEl) pEl.textContent = `$${s.price.toFixed(2)}`;
-    }, 2400);
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
 
-    render();
+    async function loadSignals() {
+      const badge = document.getElementById("statusBadge");
+      try {
+        const res = await fetch("./signals_latest.json?t=" + Date.now());
+        if (!res.ok) throw new Error("Sin signals_latest.json");
+        const data = await res.json();
+        const dt = new Date(data.generated_at).toLocaleString("es-MX", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+        badge.textContent = "Actualizado " + dt;
+        allSignals = data.signals || [];
+        render();
+      } catch (err) {
+        badge.textContent = "Esperando 1er escaneo";
+        document.getElementById("list").innerHTML =
+          '<div class="empty">Sube esta carpeta a GitHub, activa <b>Actions</b> y ejecuta <b>Actualizar Señales TinTrade v2.8</b> para generar <b>signals_latest.json</b> automáticamente sin prender tu PC.</div>';
+      }
+    }
+    loadSignals();
   </script>
 </body>
 </html>
