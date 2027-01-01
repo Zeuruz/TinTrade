@@ -1,6 +1,6 @@
 {
   "version": "2.8",
-  "generated_at": "2027-01-01T03:00:26.286483+00:00",
+  "generated_at": "2027-01-01T21:25:41.426444+00:00",
   "fx_usd_mxn": 20.02,
   "capital_total_mxn": 20000,
   "weekly_budget_reference_mxn": 1000,
@@ -32,7 +32,7 @@
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:26.286456+00:00",
+      "updated_at": "2027-01-01T21:25:41.426415+00:00",
       "rank": 1
     },
     {
@@ -42,7 +42,7 @@
       "is_radar": true,
       "price": 172.63,
       "currency": "USD",
-      "price_mxn_est": 3456.4,
+      "price_mxn_est": 3455.86,
       "fx_usd_mxn": 20.02,
       "support_20d": 171.84,
       "resistance_20d": 177.08,
@@ -56,7 +56,7 @@
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:26.203515+00:00",
+      "updated_at": "2027-01-01T21:25:41.351173+00:00",
       "rank": 2
     },
     {
@@ -66,7 +66,7 @@
       "is_radar": true,
       "price": 257.09,
       "currency": "USD",
-      "price_mxn_est": 5147.46,
+      "price_mxn_est": 5146.66,
       "fx_usd_mxn": 20.02,
       "support_20d": 252.92,
       "resistance_20d": 268.29,
@@ -80,7 +80,7 @@
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:26.053525+00:00",
+      "updated_at": "2027-01-01T21:25:41.254284+00:00",
       "rank": 3
     },
     {
@@ -90,7 +90,7 @@
       "is_radar": false,
       "price": 466.37,
       "currency": "USD",
-      "price_mxn_est": 9337.66,
+      "price_mxn_est": 9336.21,
       "fx_usd_mxn": 20.02,
       "support_20d": 407.45,
       "resistance_20d": 512.84,
@@ -98,13 +98,13 @@
       "score": 31,
       "status": "NO TOCAR",
       "note": "Sobreextendida cerca de máximos de 20 días (512.84 USD).",
-      "qty_note": "1 título ≈ $9,338 MXN (requiere +$8,338 MXN sobre el margen semanal)",
+      "qty_note": "1 título ≈ $9,336 MXN (requiere +$8,336 MXN sobre el margen semanal)",
       "tranches": {
         "tramo_1_pct": 0.25,
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:25.535671+00:00",
+      "updated_at": "2027-01-01T21:25:40.784672+00:00",
       "rank": 4
     },
     {
@@ -114,7 +114,7 @@
       "is_radar": false,
       "price": 30.86,
       "currency": "USD",
-      "price_mxn_est": 617.88,
+      "price_mxn_est": 617.78,
       "fx_usd_mxn": 20.02,
       "support_20d": 29.17,
       "resistance_20d": 31.89,
@@ -128,7 +128,7 @@
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:25.697920+00:00",
+      "updated_at": "2027-01-01T21:25:40.935560+00:00",
       "rank": 5
     },
     {
@@ -138,7 +138,7 @@
       "is_radar": false,
       "price": 457.31,
       "currency": "USD",
-      "price_mxn_est": 9156.26,
+      "price_mxn_est": 9154.84,
       "fx_usd_mxn": 20.02,
       "support_20d": 422.28,
       "resistance_20d": 476.88,
@@ -146,13 +146,13 @@
       "score": 25,
       "status": "NO TOCAR",
       "note": "Sobreextendida cerca de máximos de 20 días (476.88 USD).",
-      "qty_note": "1 título ≈ $9,156 MXN (requiere +$8,156 MXN sobre el margen semanal)",
+      "qty_note": "1 título ≈ $9,155 MXN (requiere +$8,155 MXN sobre el margen semanal)",
       "tranches": {
         "tramo_1_pct": 0.25,
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:25.626924+00:00",
+      "updated_at": "2027-01-01T21:25:40.865462+00:00",
       "rank": 6
     },
     {
@@ -162,7 +162,7 @@
       "is_radar": false,
       "price": 665.01,
       "currency": "USD",
-      "price_mxn_est": 13314.83,
+      "price_mxn_est": 13312.77,
       "fx_usd_mxn": 20.02,
       "support_20d": 633.02,
       "resistance_20d": 680.68,
@@ -170,13 +170,13 @@
       "score": 23,
       "status": "NO TOCAR",
       "note": "Sobreextendida cerca de máximos de 20 días (680.68 USD).",
-      "qty_note": "1 título ≈ $13,315 MXN (requiere +$12,315 MXN sobre el margen semanal)",
+      "qty_note": "1 título ≈ $13,313 MXN (requiere +$12,313 MXN sobre el margen semanal)",
       "tranches": {
         "tramo_1_pct": 0.25,
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:25.471516+00:00",
+      "updated_at": "2027-01-01T21:25:40.721017+00:00",
       "rank": 7
     },
     {
@@ -200,7 +200,7 @@
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:25.241146+00:00",
+      "updated_at": "2027-01-01T21:25:40.521289+00:00",
       "rank": 8
     },
     {
@@ -210,7 +210,7 @@
       "is_radar": false,
       "price": 215.87,
       "currency": "USD",
-      "price_mxn_est": 4322.15,
+      "price_mxn_est": 4321.48,
       "fx_usd_mxn": 20.02,
       "support_20d": 191.42,
       "resistance_20d": 215.87,
@@ -218,13 +218,13 @@
       "score": 10,
       "status": "NO TOCAR",
       "note": "Sobreextendida cerca de máximos de 20 días (215.87 USD).",
-      "qty_note": "1 título ≈ $4,322 MXN (requiere +$3,322 MXN sobre el margen semanal)",
+      "qty_note": "1 título ≈ $4,321 MXN (requiere +$3,321 MXN sobre el margen semanal)",
       "tranches": {
         "tramo_1_pct": 0.25,
         "tramo_2_pct": 0.35,
         "tramo_3_pct": 0.4
       },
-      "updated_at": "2027-01-01T03:00:25.390502+00:00",
+      "updated_at": "2027-01-01T21:25:40.617984+00:00",
       "rank": 9
     }
   ]
